@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fictional premium Tokyo ramen restaurant portfolio page with original generated photography.">
+  <title>Tokyo Night Ramen</title>
+  <style>
+    :root {
+      --ink: #170f0b;
+      --charcoal: #241d1a;
+      --paper: #f6efe5;
+      --paper-soft: #fff8ee;
+      --muted: #947f6b;
+      --amber: #d69a45;
+      --red: #a83a2e;
+      --green: #4f6a45;
+      --line: rgba(246, 239, 229, 0.18);
+      --shadow: 0 22px 60px rgba(13, 8, 5, 0.24);
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 4;
+      color: var(--paper-soft);
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: grid;
+      gap: 2px;
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.86rem;
+    }
+
+    .brand span:last-child {
+      color: rgba(255, 248, 238, 0.72);
+      font-family: inherit;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: rgba(255, 248, 238, 0.82);
+      font-size: 0.86rem;
+    }
+
+    .nav-links a {
+      border-bottom: 1px solid transparent;
+      padding-bottom: 3px;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: #fff;
+      border-color: rgba(255, 248, 238, 0.58);
+      outline: 0;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: var(--paper-soft);
+      background: #110c09 url("assets/images/hero-ramen-counter.webp") center / cover no-repeat;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 72% 32%, rgba(214, 154, 69, 0.14), transparent 30%),
+        linear-gradient(90deg, rgba(11, 6, 4, 0.9) 0%, rgba(11, 6, 4, 0.62) 42%, rgba(11, 6, 4, 0.22) 100%),
+        linear-gradient(0deg, rgba(11, 6, 4, 0.88) 0%, rgba(11, 6, 4, 0.12) 56%);
+    }
+
+    .hero-inner {
+      position: relative;
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 132px 0 72px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--amber);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.2rem, 8vw, 7.2rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 580px;
+      margin-bottom: 32px;
+      color: rgba(255, 248, 238, 0.82);
+      font-size: clamp(1rem, 1.9vw, 1.28rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border: 1px solid rgba(255, 248, 238, 0.34);
+      border-radius: 8px;
+      font-weight: 750;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-1px);
+      outline: 0;
+    }
+
+    .button.primary {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #1b110b;
+    }
+
+    .button.secondary {
+      color: var(--paper-soft);
+      background: rgba(255, 248, 238, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .button.secondary:hover,
+    .button.secondary:focus-visible {
+      border-color: rgba(255, 248, 238, 0.74);
+      background: rgba(255, 248, 238, 0.13);
+    }
+
+    main {
+      background:
+        linear-gradient(180deg, #1d1511 0, #1d1511 240px, var(--paper) 240px),
+        var(--paper);
+    }
+
+    .counter-strip {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 24px 0 72px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      color: var(--paper-soft);
+    }
+
+    .counter-strip div {
+      min-height: 112px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255, 248, 238, 0.04);
+    }
+
+    .counter-strip b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--amber);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .counter-strip span {
+      color: rgba(255, 248, 238, 0.8);
+      font-size: 0.95rem;
+    }
+
+    .section {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 92px 0;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(260px, 0.52fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .section-heading p,
+    .story p {
+      color: #6f5c4b;
+      font-size: 1rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .menu-card {
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--paper-soft);
+      box-shadow: 0 18px 48px rgba(88, 49, 21, 0.12);
+    }
+
+    .menu-card img {
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .menu-card-content {
+      padding: 22px;
+    }
+
+    .menu-card h3 {
+      margin-bottom: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .menu-card p {
+      margin-bottom: 18px;
+      color: #705c4b;
+      font-size: 0.96rem;
+    }
+
+    .dish-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dish-meta span {
+      padding: 5px 9px;
+      border: 1px solid rgba(23, 15, 11, 0.12);
+      border-radius: 999px;
+      color: #5a4a3d;
+      font-size: 0.74rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .story-band {
+      background: #211915;
+      color: var(--paper-soft);
+    }
+
+    .story {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 92px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(300px, 0.7fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .story h2 {
+      color: var(--paper-soft);
+    }
+
+    .story p {
+      color: rgba(255, 248, 238, 0.72);
+    }
+
+    .story img {
+      aspect-ratio: 10 / 7;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .story-points div {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 248, 238, 0.2);
+    }
+
+    .story-points b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--amber);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .story-points span {
+      color: rgba(255, 248, 238, 0.78);
+      font-size: 0.94rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+      grid-template-rows: repeat(3, clamp(160px, 14vw, 210px));
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+      border-radius: 8px;
+      background: #2a201b;
+    }
+
+    .gallery-item img {
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      transition: transform 500ms ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.035);
+    }
+
+    .gallery-item.large {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 54px 18px 18px;
+      color: var(--paper-soft);
+      background: linear-gradient(0deg, rgba(12, 7, 4, 0.76), transparent);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .reservation {
+      padding-bottom: 108px;
+    }
+
+    .reservation-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(320px, 0.48fr);
+      gap: 42px;
+      align-items: center;
+      padding: 42px;
+      border-radius: 8px;
+      color: var(--paper-soft);
+      background:
+        linear-gradient(90deg, rgba(26, 16, 10, 0.94), rgba(38, 25, 17, 0.74)),
+        url("assets/images/gallery-cozy-dining-atmosphere.webp") center / cover;
+      box-shadow: var(--shadow);
+    }
+
+    .reservation h2 {
+      color: var(--paper-soft);
+      font-size: clamp(2rem, 4.5vw, 4rem);
+    }
+
+    .reservation p {
+      color: rgba(255, 248, 238, 0.76);
+      max-width: 620px;
+    }
+
+    .reservation-details {
+      display: grid;
+      gap: 12px;
+      padding: 24px;
+      border: 1px solid rgba(255, 248, 238, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 248, 238, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .reservation-details div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 248, 238, 0.14);
+      color: rgba(255, 248, 238, 0.8);
+    }
+
+    .reservation-details div:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .reservation-details b {
+      color: var(--paper-soft);
+    }
+
+    .site-footer {
+      padding: 34px 20px;
+      color: rgba(255, 248, 238, 0.66);
+      background: #17100c;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .counter-strip,
+      .section-heading,
+      .story,
+      .reservation-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .counter-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+
+      .gallery-item {
+        min-height: 240px;
+      }
+
+      .gallery-item.large {
+        grid-column: span 2;
+        grid-row: auto;
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav {
+        width: min(100% - 28px, 1180px);
+        padding-top: 18px;
+      }
+
+      .brand span:last-child,
+      .nav-links a:nth-child(2),
+      .nav-links a:nth-child(3) {
+        display: none;
+      }
+
+      .hero {
+        min-height: 84vh;
+      }
+
+      .hero-inner {
+        width: min(100% - 28px, 1180px);
+        padding-bottom: 42px;
+      }
+
+      h1 {
+        font-size: clamp(2.72rem, 18vw, 4.4rem);
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      main {
+        background: linear-gradient(180deg, #1d1511 0, #1d1511 440px, var(--paper) 440px);
+      }
+
+      .counter-strip {
+        width: min(100% - 28px, 1180px);
+        grid-template-columns: 1fr;
+        padding-bottom: 48px;
+      }
+
+      .counter-strip div {
+        min-height: auto;
+        padding: 18px;
+      }
+
+      .section,
+      .story {
+        width: min(100% - 28px, 1180px);
+        padding: 64px 0;
+      }
+
+      .section-heading {
+        gap: 18px;
+        margin-bottom: 28px;
+      }
+
+      .story-points {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        min-height: 260px;
+      }
+
+      .gallery-item.large {
+        grid-column: span 1;
+        grid-row: span 1;
+        min-height: 320px;
+      }
+
+      .reservation {
+        padding-bottom: 72px;
+      }
+
+      .reservation-panel {
+        padding: 24px;
+      }
+
+      .reservation-details {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" aria-label="Site header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Tokyo Night Ramen home">
+        <span>Tokyo Night Ramen</span>
+        <span>Fictional counter kitchen</span>
+      </a>
+      <div class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#counter">Counter</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reserve">Reserve</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top" aria-label="Steaming ramen bowl on a Tokyo counter">
+    <div class="hero-inner">
+      <p class="eyebrow">Late-night ramen, warm wood, slow broth</p>
+      <h1>Tokyo Night Ramen</h1>
+      <p class="hero-copy">A fictional counter-only ramen room built around fragrant broth, handmade noodles, and the soft glow of a rainy Tokyo evening.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#reserve">Reserve a counter seat</a>
+        <a class="button secondary" href="#menu">Explore the bowls</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="counter-strip" id="counter" aria-label="Restaurant details">
+      <div>
+        <b>Seats</b>
+        <span>Fourteen counter places, open kitchen view</span>
+      </div>
+      <div>
+        <b>Broth</b>
+        <span>Chicken, pork, kombu, and roasted aromatics</span>
+      </div>
+      <div>
+        <b>Service</b>
+        <span>Lunch rush, evening bowls, last call at 23:30</span>
+      </div>
+      <div>
+        <b>Location</b>
+        <span>Fictional side street near the station lights</span>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <h2>Signature bowls from the counter.</h2>
+        <p>Each ramen is photographed as a real plated dish: steam, ceramic glaze, broth sheen, and the imperfect details that make restaurant food feel alive.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card">
+          <img src="assets/images/menu-shoyu-ramen.webp" alt="Shoyu ramen with chashu, marinated egg, scallions, and clear amber broth" width="720" height="720" loading="lazy">
+          <div class="menu-card-content">
+            <h3>Shoyu Lantern</h3>
+            <p>Clear soy broth, slow-braised chashu, bamboo shoots, soft egg, scallions, and a sheet of roasted nori.</p>
+            <div class="dish-meta" aria-label="Dish qualities">
+              <span>Clear broth</span>
+              <span>Classic</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <img src="assets/images/menu-spicy-miso-ramen.webp" alt="Spicy miso ramen with red broth, corn, egg, scallions, pork, and chili oil" width="720" height="720" loading="lazy">
+          <div class="menu-card-content">
+            <h3>Akane Miso</h3>
+            <p>Red miso tare, chili oil, wavy noodles, corn, minced pork, chashu, scallions, and a jammy egg.</p>
+            <div class="dish-meta" aria-label="Dish qualities">
+              <span>Spicy</span>
+              <span>Rich</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <img src="assets/images/menu-yuzu-shio-ramen.webp" alt="Yuzu shio ramen with pale broth, chicken chashu, greens, egg, and yuzu peel" width="720" height="720" loading="lazy">
+          <div class="menu-card-content">
+            <h3>Yuzu Shio</h3>
+            <p>Pale golden shio broth, chicken chashu, thin noodles, greens, scallions, soft egg, and delicate yuzu peel.</p>
+            <div class="dish-meta" aria-label="Dish qualities">
+              <span>Bright</span>
+              <span>Refined</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="story-band" aria-label="Kitchen story">
+      <div class="story">
+        <div>
+          <p class="eyebrow">Steam, timing, and close counter work</p>
+          <h2>Noodles lifted straight from the basket.</h2>
+          <p>The open kitchen keeps the rhythm visible: broth warming, bowls lined up, noodles pulled at the exact moment they soften, and every garnish placed under the counter lights.</p>
+          <div class="story-points">
+            <div>
+              <b>Noodles</b>
+              <span>Springy, hot, and plated seconds after the lift.</span>
+            </div>
+            <div>
+              <b>Counter</b>
+              <span>Close enough to see the steam roll across the wood.</span>
+            </div>
+          </div>
+        </div>
+        <img src="assets/images/gallery-chef-preparing-noodles.webp" alt="Chef lifting steaming ramen noodles from a boiling basket in an open kitchen" width="1400" height="980" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <h2>Inside the ramen room.</h2>
+        <p>A cinematic gallery made from original fictional photography: counter glow, side plates, chef movement, late-night diners, and warm reflections in the rain.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item large">
+          <img src="assets/images/gallery-ramen-bar-interior.webp" alt="Warm wood interior of a narrow Tokyo ramen bar with stools and an open kitchen" width="1400" height="980" loading="lazy">
+          <figcaption class="gallery-caption">Counter glow</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/images/gallery-close-up-ramen-bowl.webp" alt="Close-up ramen bowl with rich broth, chashu, egg, scallions, nori, and steam" width="1200" height="1400" loading="lazy">
+          <figcaption class="gallery-caption">Broth detail</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/images/gallery-gyoza-small-plates.webp" alt="Pan-seared gyoza and small side dishes on a wooden restaurant counter" width="1400" height="980" loading="lazy">
+          <figcaption class="gallery-caption">Small plates</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/images/gallery-cozy-dining-atmosphere.webp" alt="Cozy diners at a ramen counter at night with rain and city lights outside" width="1400" height="980" loading="lazy">
+          <figcaption class="gallery-caption">Night service</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section reservation" id="reserve">
+      <div class="reservation-panel">
+        <div>
+          <p class="eyebrow">Counter seats only</p>
+          <h2>Settle in for the evening bowl.</h2>
+          <p>This portfolio concept uses only locally generated fictional imagery, composed to feel like a photographer captured a real ramen counter after dark.</p>
+        </div>
+        <div class="reservation-details" aria-label="Reservation information">
+          <div>
+            <span>Lunch</span>
+            <b>11:30-14:30</b>
+          </div>
+          <div>
+            <span>Dinner</span>
+            <b>17:30-23:30</b>
+          </div>
+          <div>
+            <span>Seats</span>
+            <b>14 counter</b>
+          </div>
+          <a class="button primary" href="mailto:hello@example.com">Request a table</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Fictional portfolio restaurant concept. Original generated images are stored locally in assets/images.
+  </footer>
+</body>
+</html>
